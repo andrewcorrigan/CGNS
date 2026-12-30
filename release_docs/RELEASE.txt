@@ -153,6 +153,9 @@ Bug Fixes since CGNS 4.5.0 release
 
     Configuration:
     -------------
+    - CMake now falls back to shared HDF5 when static HDF5 is unavailable,
+      including when HDF5 2.3 reports the requested static component as not
+      found.
     - CMake found HDF5 built against libaec 1.1 but not the libaec targets
       it links (libaec::sz-shared, wrapped in $<LINK_ONLY:...> for a static
       HDF5), so configuring CGNS, or a project using find_package(cgns),

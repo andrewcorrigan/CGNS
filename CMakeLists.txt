@@ -263,24 +263,24 @@ if (CGNS_ENABLE_HDF5)
 
   set (SEARCH_PACKAGE_NAME "hdf5")
 
-  find_package (HDF5 NAMES ${SEARCH_PACKAGE_NAME} COMPONENTS ${FIND_HDF_COMPONENTS})
+  find_package (HDF5 NAMES ${SEARCH_PACKAGE_NAME} QUIET COMPONENTS ${FIND_HDF_COMPONENTS})
   message (STATUS "HDF5 C libs:${HDF5_FOUND} static:${HDF5_static_C_FOUND} and shared:${HDF5_shared_C_FOUND}")
-  if (HDF5_FOUND)
-    if (NOT HDF5_static_C_FOUND AND NOT HDF5_shared_C_FOUND)
-      if (CG_HDF5_LINK_TYPE STREQUAL "shared")
-        set(CG_HDF5_LINK_TYPE "static")
-        set(CG_HDF5_LINK_TYPE_UPPER "STATIC")
-      else()
-        set(CG_HDF5_LINK_TYPE "shared")
-        set(CG_HDF5_LINK_TYPE_UPPER "SHARED")
-      endif()
-
-      set (FIND_HDF_COMPONENTS C ${CG_HDF5_LINK_TYPE})
-
-      find_package (HDF5 NAMES ${SEARCH_PACKAGE_NAME} COMPONENTS ${FIND_HDF_COMPONENTS} REQUIRED)
-      message (STATUS "HDF5 libs:${HDF5_FOUND} C:${HDF5_C_${CG_HDF5_LINK_TYPE_UPPER}_LIBRARY}")
+  if (NOT HDF5_FOUND OR (NOT HDF5_static_C_FOUND AND NOT HDF5_shared_C_FOUND))
+    if (CG_HDF5_LINK_TYPE STREQUAL "shared")
+      set(CG_HDF5_LINK_TYPE "static")
+      set(CG_HDF5_LINK_TYPE_UPPER "STATIC")
+    else()
+      set(CG_HDF5_LINK_TYPE "shared")
+      set(CG_HDF5_LINK_TYPE_UPPER "SHARED")
     endif()
+
+    set (FIND_HDF_COMPONENTS C ${CG_HDF5_LINK_TYPE})
+
+    find_package (HDF5 NAMES ${SEARCH_PACKAGE_NAME} QUIET COMPONENTS ${FIND_HDF_COMPONENTS})
+    message (STATUS "HDF5 libs:${HDF5_FOUND} C:${HDF5_C_${CG_HDF5_LINK_TYPE_UPPER}_LIBRARY}")
+  endif()
  
+  if (HDF5_FOUND)
     set(LINK_LIBS ${HDF5_C_${CG_HDF5_LINK_TYPE_UPPER}_LIBRARY})
   else ()
     find_package (HDF5) # Legacy find
